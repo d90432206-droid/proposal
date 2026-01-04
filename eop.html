@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Architecture: Enterprise Smart Workplace</title>
+    <style>
+        :root {
+            --bg-color: #0B0E14;
+            --layer-bg: rgba(255, 255, 255, 0.03);
+            --layer-border: rgba(255, 255, 255, 0.1);
+            --text-color: #ffffff;
+            --react-color: #00d8ff;
+            --supabase-green: #3ECF8E;
+            --gemini-color: #aa9cff;
+            --connection-color: #334155;
+            --packet-color: #4facfe;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* 徹底消除滾軸 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* 縮放容器：確保比例與專案一相同 (0.65) */
+        .scale-container {
+            transform: scale(0.65); 
+            transform-origin: center center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 固定畫布大小，確保連線計算精準 */
+        .canvas {
+            position: relative;
+            width: 1400px;
+            height: 750px; /* 增加高度以容納標題與頁尾 */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 0 0 40px 0;
+            background: linear-gradient(90deg, var(--react-color), var(--supabase-green), var(--gemini-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+            width: 100%;
+            text-align: left;
+        }
+
+        .container {
+            display: flex;
+            gap: 80px;
+            position: relative;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* --- Layers --- */
+        .layer {
+            border: 1px solid var(--layer-border);
+            background: var(--layer-bg);
+            border-radius: 24px;
+            padding: 40px 30px;
+            position: relative;
+            width: 380px;
+            height: 520px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        .layer-title {
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            background: var(--bg-color);
+            padding: 0 10px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .client-title::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--react-color); }
+        .server-title::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--supabase-green); }
+        .ai-title::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--gemini-color); }
+
+        /* --- Nodes --- */
+        .node {
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            font-weight: 600;
+            width: 260px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .node-icon { font-size: 28px; margin-bottom: 10px; }
+
+        #react-node { height: 160px; border: 2px solid var(--react-color); background: rgba(0, 216, 255, 0.05); }
+        #auth-node { height: 80px; border: 1px solid var(--supabase-green); background: rgba(62, 207, 142, 0.05); color: var(--supabase-green); margin-bottom: 30px;}
+        #postgres-node { height: 160px; border: 2px solid var(--supabase-green); background: rgba(62, 207, 142, 0.08); }
+        #gemini-node { width: 220px; height: 220px; border: 2px solid var(--gemini-color); background: rgba(170, 156, 255, 0.05); transform: rotate(45deg); margin: 40px; }
+        
+        .gemini-content { transform: rotate(-45deg); display: flex; flex-direction: column; align-items: center; }
+
+        .tech-stack { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+        .badge { font-size: 10px; padding: 2px 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); }
+
+        /* --- SVG --- */
+        svg#connections { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+        .connection-line { fill: none; stroke: #4facfe; stroke-width: 2; stroke-dasharray: 6, 6; opacity: 0.4; }
+        .flow-packet { fill: var(--packet-color); filter: drop-shadow(0 0 5px var(--packet-color)); }
+        .flow-label { fill: #88beff; font-size: 12px; font-family: monospace; font-weight: bold; text-anchor: middle; paint-order: stroke; stroke: var(--bg-color); stroke-width: 4px; }
+
+        footer { margin-top: 40px; color: #555; font-size: 16px; width: 100%; text-align: center; border-top: 1px solid #222; padding-top: 20px;}
+    </style>
+</head>
+<body>
+
+    <div class="scale-container">
+        <div class="canvas">
+            <h1>技術架構 : 雲端應用程式 (Serverless + AI)</h1>
+
+            <div class="container">
+                <div class="layer">
+                    <span class="layer-title client-title">Client Side</span>
+                    <div id="react-node" class="node">
+                        <div class="node-icon">⚛</div>
+                        <div style="font-size: 1.2em;">React 19</div>
+                        <div class="tech-stack">
+                            <span class="badge">Vite</span><span class="badge">TypeScript</span><span class="badge">Supabase-JS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="layer">
+                    <span class="layer-title server-title">Backend Services (SaaS)</span>
+                    <div id="auth-node" class="node">
+                        <div style="font-weight:bold;">Authentication</div>
+                        <div style="font-size: 0.7em; opacity: 0.7;">JWT / Row Level Security</div>
+                    </div>
+                    <div id="postgres-node" class="node">
+                        <div class="node-icon">🐘</div>
+                        <div style="font-size: 1.2em;">PostgreSQL</div>
+                        <div class="tech-stack">
+                            <span class="badge">Realtime</span><span class="badge">Storage</span><span class="badge">Edge Functions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="layer">
+                    <span class="layer-title ai-title">AI Layer</span>
+                    <div id="gemini-node" class="node">
+                        <div class="gemini-content">
+                            <div class="node-icon">✨</div>
+                            <div style="font-size: 1.2em;">Gemini 3.0</div>
+                            <div style="font-size: 0.8em; color: #aaa;">Anomaly Detection</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <svg id="connections"></svg>
+
+            <footer>
+                ▲ 系統整合 Gemini 3.0 進行智慧稽核，自動偵測異常單據與潛在風險。
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        function drawLine(startElemId, endElemId, labelText, offset = 0, duration = 2, delay = 0) {
+            const svg = document.getElementById('connections');
+            const startStr = document.getElementById(startElemId);
+            const endStr = document.getElementById(endElemId);
+            if (!startStr || !endStr) return;
+
+            const canvas = document.querySelector('.canvas').getBoundingClientRect();
+            const start = startStr.getBoundingClientRect();
+            const end = endStr.getBoundingClientRect();
+
+            // 修正縮放後的座標計算方式
+            const scale = 0.65;
+            const startX = (start.left - canvas.left) / scale + (start.width / scale) / 2;
+            const startY = (start.top - canvas.top) / scale + (start.height / scale) / 2;
+            const endX = (end.left - canvas.left) / scale + (end.width / scale) / 2;
+            const endY = (end.top - canvas.top) / scale + (end.height / scale) / 2;
+
+            const pathData = `M ${startX} ${startY + offset} L ${endX} ${endY + offset}`;
+
+            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            path.setAttribute("d", pathData);
+            path.setAttribute("class", "connection-line");
+            svg.appendChild(path);
+
+            const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            circle.setAttribute("r", "5");
+            circle.setAttribute("class", "flow-packet");
+            const animateMotion = document.createElementNS("http://www.w3.org/2000/svg", "animateMotion");
+            animateMotion.setAttribute("dur", duration + "s");
+            animateMotion.setAttribute("repeatCount", "indefinite");
+            animateMotion.setAttribute("path", pathData);
+            animateMotion.setAttribute("begin", delay + "s");
+            circle.appendChild(animateMotion);
+            svg.appendChild(circle);
+
+            if (labelText) {
+                const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                text.setAttribute("x", (startX + endX) / 2);
+                text.setAttribute("y", (startY + endY) / 2 + offset - 15);
+                text.setAttribute("class", "flow-label");
+                text.textContent = labelText;
+                svg.appendChild(text);
+            }
+        }
+
+        const renderLines = () => {
+            document.getElementById('connections').innerHTML = '';
+            drawLine('react-node', 'auth-node', '1. Auth Request', -20, 1.5, 0);
+            drawLine('postgres-node', 'react-node', '2. Data Sync', 20, 2, 0.5);
+            drawLine('postgres-node', 'gemini-node', '3. AI Analysis', 0, 1.5, 1);
+        };
+
+        window.onload = () => setTimeout(renderLines, 100);
+        window.onresize = renderLines;
+    </script>
+</body>
+</html>

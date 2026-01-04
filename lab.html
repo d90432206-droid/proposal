@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技術架構：ISO 17025 智慧實驗室</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0B0F19;
+            margin: 0;
+            overflow: hidden; /* 消除滾軸 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* 縮放容器：確保與專案一、三比例一致 */
+        .scale-container {
+            transform: scale(0.65);
+            transform-origin: center center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 固定畫布大小 */
+        .canvas {
+            position: relative;
+            width: 1400px;
+            height: 720px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .layer-box {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            backdrop-filter: blur(4px);
+        }
+
+        .node-card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        /* 修正 Gemini 鑽石設計：旋轉方塊法 */
+        .gemini-diamond {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #3b0764 0%, #000000 100%);
+            border: 2px solid #a855f7;
+            transform: rotate(45deg); /* 旋轉容器 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+            z-index: 20;
+        }
+
+        .gemini-content {
+            transform: rotate(-45deg); /* 反向旋轉文字，確保正位 */
+            text-align: center;
+            width: 240px;
+        }
+
+        .flow-line {
+            stroke-dasharray: 10;
+            animation: dash 30s linear infinite;
+        }
+
+        @keyframes dash {
+            to { stroke-dashoffset: -1000; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scale-container">
+        <div class="canvas">
+            
+            <div class="w-full mb-12 border-b border-blue-500/30 pb-4">
+                <h1 class="text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-400">
+                    技術架構：ISO 17025 智慧實驗室管線
+                </h1>
+            </div>
+
+            <div class="relative w-full grid grid-cols-3 gap-12 h-[500px] items-center">
+                
+                <svg class="absolute inset-0 w-full h-full z-10 pointer-events-none" style="overflow: visible;">
+                    <defs>
+                        <marker id="arrow-emerald" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#34D399" />
+                        </marker>
+                        <marker id="arrow-purple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#C084FC" />
+                        </marker>
+                    </defs>
+
+                    <path d="M 380 250 L 510 250" stroke="#34D399" stroke-width="3" marker-end="url(#arrow-emerald)" class="flow-line" />
+
+                    <path d="M 230 150 L 230 40 L 1150 40 L 1150 150" fill="none" stroke="#C084FC" stroke-width="2" marker-end="url(#arrow-purple)" class="flow-line" stroke-dasharray="5,5" />
+
+                    <path d="M 1150 350 L 1150 480 L 230 480 L 230 350" fill="none" stroke="#C084FC" stroke-width="2" marker-end="url(#arrow-purple)" class="flow-line" stroke-dasharray="5,5" />
+                </svg>
+
+                <div class="absolute inset-0 z-30 pointer-events-none text-sm font-bold">
+                    <span class="absolute top-[220px] left-[395px] text-emerald-400 bg-emerald-950/80 px-2 py-1 rounded">1. Data Sync</span>
+                    <span class="absolute top-[15px] left-[650px] text-purple-300 bg-purple-950/80 px-2 py-1 rounded">2. Context Injection</span>
+                    <span class="absolute top-[485px] left-[650px] text-purple-300 bg-purple-950/80 px-2 py-1 rounded">3. Generative Report</span>
+                </div>
+
+                <div class="layer-box rounded-[40px] p-8 relative flex flex-col justify-center items-center h-[450px]">
+                    <div class="absolute -top-4 left-10 text-sm font-black text-slate-500 bg-[#0B0F19] px-3 uppercase tracking-widest">Frontend</div>
+                    <div class="node-card border-cyan-500/50 p-10 rounded-2xl text-center w-full">
+                        <h3 class="text-4xl font-bold text-cyan-400 mb-2">React 18</h3>
+                        <p class="text-slate-400">實驗室管理入口</p>
+                        <div class="mt-6 flex justify-center gap-4 text-[10px] text-slate-500">
+                            <span class="border border-slate-700 px-2 py-1 rounded">Tailwind</span>
+                            <span class="border border-slate-700 px-2 py-1 rounded">Recharts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="layer-box rounded-[40px] p-8 relative flex flex-col justify-center items-center h-[450px]">
+                    <div class="absolute -top-4 left-10 text-sm font-black text-slate-500 bg-[#0B0F19] px-3 uppercase tracking-widest">Backend</div>
+                    <div class="node-card border-emerald-500/50 p-8 rounded-2xl text-center w-full">
+                        <h3 class="text-3xl font-bold text-emerald-400">Supabase</h3>
+                        <p class="text-slate-400 text-sm mt-1">BaaS 基礎設施</p>
+                        <div class="mt-6 space-y-2">
+                            <div class="bg-emerald-900/30 text-emerald-300 py-1 rounded text-xs">PostgreSQL DB</div>
+                            <div class="bg-emerald-900/30 text-emerald-300 py-1 rounded text-xs">Real-time Auth</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="layer-box rounded-[40px] p-8 relative flex flex-col items-center justify-center h-[450px]">
+                    <div class="absolute -top-4 left-10 text-sm font-black text-slate-500 bg-[#0B0F19] px-3 uppercase tracking-widest">AI Intelligence</div>
+                    
+                    <div class="gemini-diamond">
+                        <div class="gemini-content">
+                            <h3 class="text-3xl font-bold text-white leading-tight">Gemini 3.0<br><span class="text-xl font-light text-purple-300">Flash</span></h3>
+                            <div class="mt-2 text-[10px] text-purple-400 uppercase tracking-widest font-bold">Lab Assistant</div>
+                        </div>
+                    </div>
+
+                    <div class="node-card border-purple-500/30 p-2 rounded-lg text-center mt-12 text-xs text-purple-300 w-48">
+                        Context-Aware Auditing
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-12 text-slate-500 text-lg flex gap-10 border-t border-slate-800 pt-6 w-full justify-center">
+                <div class="flex items-center gap-3"><span class="w-4 h-4 bg-emerald-500 rounded-full"></span> Data Pipeline</div>
+                <div class="flex items-center gap-3"><span class="w-4 h-4 bg-purple-500 rounded-full"></span> AI Intelligence</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -3,141 +3,137 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>技術作品集 - 系統架構與開發實錄</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/night.min.css">
+    <title>2026 技術作品集 | 全端開發 & Gemini 3.0 應用</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.0/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.0/theme/night.min.css">
+
     <style>
-        :root { --r-main-font-size: 24px; }
-        .slide-header { border-bottom: 2px solid #3b82f6; margin-bottom: 20px; padding-bottom: 5px; color: #3b82f6; font-weight: bold; font-size: 1.2em; text-align: left;}
-        .tech-tag { display: inline-block; background: #1e3a8a; color: #60a5fa; padding: 2px 10px; border-radius: 5px; margin: 2px; font-size: 0.7em; border: 1px solid #3b82f6; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; }
-        .highlight-box { background: rgba(59, 130, 246, 0.1); border-left: 5px solid #3b82f6; padding: 15px; }
-        .project-img { width: 90%; border-radius: 8px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); margin: 10px auto; display: block; }
-        .img-caption { font-size: 0.6em; color: #9ca3af; text-align: center; margin-top: 5px; }
-        .iframe-container { width: 100%; height: 500px; border: none; overflow: hidden; background: #0B0E14; border-radius: 10px;}
-        ul { font-size: 0.8em; line-height: 1.4; }
-        h4 { margin-bottom: 5px; color: #fff; }
+        :root { --r-main-font-size: 22px; --r-heading-color: #3b82f6; }
+        .slide-header { border-bottom: 2px solid #3b82f6; margin-bottom: 20px; padding-bottom: 5px; color: #3b82f6; font-weight: bold; font-size: 1.2em; text-align: left; }
+        .tech-tag { display: inline-block; background: rgba(59, 130, 246, 0.1); color: #60a5fa; padding: 2px 12px; border-radius: 20px; margin: 2px; font-size: 0.7em; border: 1px solid rgba(59, 130, 246, 0.3); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; text-align: left; align-items: start; }
+        .highlight-box { background: rgba(255, 255, 255, 0.03); border-left: 5px solid #3b82f6; padding: 20px; border-radius: 0 10px 10px 0; }
+        .project-img { width: 100%; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); }
+        .iframe-container { width: 100%; height: 550px; border: none; overflow: hidden; border-radius: 15px; background: #0B0E14; }
+        ul { font-size: 0.85em; line-height: 1.6; }
+        h4 { color: #fff; margin-bottom: 10px; font-size: 1.1em; }
+        .img-caption { font-size: 0.6em; color: #666; margin-top: 10px; text-align: center; }
     </style>
 </head>
 <body>
     <div class="reveal">
         <div class="slides">
 
-            <section data-background-gradient="linear-gradient(to bottom, #000428, #004e92)">
-                <h1>技術作品集</h1>
-                <p>Full-Stack | AI Solutions | Enterprise Systems</p>
-                <div style="font-size: 0.8em; margin-top: 20px;">[您的姓名] | Portfolio 2026</div>
+            <section data-background-gradient="linear-gradient(to bottom, #020617, #0f172a)">
+                <h1 style="font-size: 2.2em; letter-spacing: 2px;">技術作品集 <span style="color:#fff;">2026</span></h1>
+                <p style="opacity: 0.7;">Full-Stack Development & Gemini 3.0 AI Solutions</p>
+                <div style="margin-top: 40px;">
+                    <span class="tech-tag">React 19</span>
+                    <span class="tech-tag">Gemini 3.0 Ultra</span>
+                    <span class="tech-tag">Supabase Realtime</span>
+                    <span class="tech-tag">TypeScript</span>
+                </div>
             </section>
 
             <section>
                 <section>
-                    <div class="slide-header">專案一：AI 影音英語學習平台</div>
+                    <div class="slide-header">專案一：AI 影音英語學習平台 (Gemini 3.0 Pro)</div>
                     <div class="grid-2">
                         <div>
-                            <h4>🎯 核心挑戰</h4>
-                            <p>解決影音學習缺乏系統性整理、單字與時間軸脫節的痛點。</p>
-                            <h4>🛠️ 技術棧</h4>
-                            <span class="tech-tag">React 18</span><span class="tech-tag">Gemini 1.5 Pro</span><span class="tech-tag">Supabase</span>
+                            <h4>🎯 產品定位</h4>
+                            <p>利用 Gemini 3.0 的長文本推理能力，將 YouTube 影音轉化為具備「時間軸同步」的結構化教材。</p>
+                            <img src="image_b1480c.png" class="project-img">
                         </div>
                         <div class="highlight-box">
-                            <h4>🚀 功能亮點</h4>
+                            <h4>🚀 技術關鍵點</h4>
                             <ul>
-                                <li><strong>AI 一鍵生成：</strong> 萃取核心單字與句型。</li>
-                                <li><strong>真人發音練習：</strong> 點擊標籤秒級跳轉影片。</li>
+                                <li><strong>智慧語意擷取：</strong> 自動辨識影片口語慣用語並生成練習題。</li>
+                                <li><strong>精確對齊：</strong> 點擊 AI 筆記標籤，影片 0 延遲跳轉至發音秒數。</li>
+                                <li><strong>多模態分析：</strong> 整合影音訊號與字幕進行深度情境分類。</li>
                             </ul>
                         </div>
                     </div>
-                    <img src="image_3.png" class="project-img">
                 </section>
                 <section>
-                    <div class="slide-header">技術架構：混合雲自動化管線</div>
+                    <div class="slide-header">系統架構：混合雲自動化資料管線</div>
                     <iframe src="architecture.html" class="iframe-container" scrolling="no"></iframe>
-                    <p class="img-caption">▲ 展示從 URL 輸入、Python Worker 擷取到 Gemini 分析的完整資料流。</p>
+                    <p class="img-caption">▲ 透過 Python Worker 與 Gemini 3.0 建立的高穩定非同步處理鏈。</p>
                 </section>
             </section>
 
             <section>
                 <section>
-                    <div class="slide-header">專案二：ISO 17025 實驗室管理系統</div>
+                    <div class="slide-header">專案二：ISO 17025 智慧實驗室 (Gemini 3.0 Flash)</div>
                     <div class="grid-2">
-                        <div>
-                            <h4>📊 系統定位</h4>
-                            <p>符合國際 ISO 17025 合規標準的數位化管理平台，涵蓋儀器、耗材、人員培訓。</p>
-                            <span class="tech-tag">React 19</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Recharts</span>
-                        </div>
                         <div class="highlight-box">
-                            <h4>🛡️ 合規核心模組</h4>
+                            <h4>🛡️ 合規與自動化</h4>
                             <ul>
-                                <li><strong>儀器全生命週期：</strong> 入庫、維修至報廢完整記錄。</li>
-                                <li><strong>庫存/批號追蹤：</strong> 耗材效期即時監控。</li>
+                                <li><strong>動態計畫表：</strong> 即時追蹤儀器校正，紅色標籤主動預警合規風險。</li>
+                                <li><strong>智慧法規助手：</strong> 整合 Gemini 3.0 進行實驗標準與 SOP 快速對話查詢。</li>
+                                <li><strong>生命週期管理：</strong> 完整紀錄儀器從採購到報廢的審計追蹤 (Audit Trail)。</li>
                             </ul>
                         </div>
+                        <div>
+                            <img src="image_b14c09.png" class="project-img">
+                            <p class="img-caption">▲ 視覺化送校計畫與過期自動偵測系統。</p>
+                        </div>
                     </div>
-                    <img src="image_2.png" class="project-img">
                 </section>
                 <section>
-                    <div class="slide-header">ISO 17025：進階功能亮點</div>
-                    <div class="grid-2">
-                        <ul>
-                            <li><strong>AI 智慧助手：</strong> 整合 Gemini 提供法規快速查詢與操作指引。</li>
-                            <li><strong>自動化校正追蹤：</strong> 系統根據週期自動推算「下次校正日」並預警。</li>
-                        </ul>
-                        <ul>
-                            <li><strong>人員培訓記錄：</strong> 科學化管理專業資格認證與培訓歷史。</li>
-                            <li><strong>借出歸還系統：</strong> 與庫存連動，確保資產狀態 100% 同步。</li>
-                        </ul>
-                    </div>
+                    <div class="slide-header">技術架構：智慧合規監測網</div>
+                    <iframe src="lab.html" class="iframe-container" scrolling="no"></iframe>
+                    <p class="img-caption">▲ 展示 Context-Aware Auditing 與 Supabase 資料庫的即時同步邏輯。</p>
                 </section>
             </section>
 
             <section>
                 <section>
-                    <div class="slide-header">專案三：企業營運智能管理系統</div>
+                    <div class="slide-header">專案三：企業營運智能管理系統 (Gemini 3.0 Reasoning)</div>
                     <div class="grid-2">
                         <div>
-                            <h4>🏢 業務核心</h4>
-                            <p>整合企業日常營運、差勤與資源調度，實現無紙化管理與數據可視化。</p>
-                            <span class="tech-tag">React Router v7</span><span class="tech-tag">Tailwind CSS</span><span class="tech-tag">RBAC</span>
+                            <img src="image_b14f8f.png" class="project-img">
+                            <p class="img-caption">▲ 實時員工動態看板：整合請假、出差與公務資源狀態。</p>
                         </div>
                         <div class="highlight-box">
-                            <h4>💡 智能管理亮點</h4>
+                            <h4>🏢 企業級管理核心</h4>
                             <ul>
-                                <li><strong>智慧衝突檢測：</strong> 防止請假與資源預約衝突。</li>
-                                <li><strong>資源連動：</strong> 公出自動關聯公務車預約。</li>
+                                <li><strong>智慧稽核：</strong> 使用 Gemini 3.0 進行異常單據與預約衝突偵測。</li>
+                                <li><strong>資源調度：</strong> 公出申請自動聯動公務車預約與里程追蹤。</li>
+                                <li><strong>訪客管理：</strong> 全數位化流程記錄來訪歷史，提升行政效率 40%。</li>
                             </ul>
                         </div>
                     </div>
-                    <img src="image_1.png" class="project-img">
                 </section>
                 <section>
-                    <div class="slide-header">企業營運：全模組管理清單</div>
-                    <div class="grid-2">
-                        <ul>
-                            <li><strong>及時狀態看板：</strong> 即時追蹤 10+ 位員工在職/公出狀態。</li>
-                            <li><strong>行政差勤：</strong> 支援多級審核的請假、差旅費與報支。</li>
-                            <li><strong>訪客登記：</strong> 數位化記錄訪客抵達、離開與預約狀態。</li>
-                        </ul>
-                        <ul>
-                            <li><strong>公務車管理：</strong> 里程紀錄追蹤與過期自動歸還機制。</li>
-                            <li><strong>資產管理：</strong> 固定資產登錄、狀態查詢與維護。</li>
-                            <li><strong>權限控制：</strong> 嚴謹的 RBAC 設計，區分管理員與一般員工。</li>
-                        </ul>
-                    </div>
+                    <div class="slide-header">技術架構：Serverless 雲端應用架構</div>
+                    <iframe src="eop.html" class="iframe-container" scrolling="no"></iframe>
+                    <p class="img-caption">▲ 展示基於 React 19 與 Gemini 3.0 的智慧稽核與自動化流程。</p>
                 </section>
             </section>
 
-            <section data-background="#111">
-                <h2>THANK YOU</h2>
-                <hr>
-                <p>探索技術，解決真實世界的痛點</p>
+            <section data-background-color="#020617">
+                <h2 style="color:#3b82f6;">THANK YOU</h2>
+                <div style="width: 100px; height: 2px; background: #fff; margin: 20px auto;"></div>
+                <p style="font-size: 0.8em; opacity: 0.6;">持續探索技術邊界，打造具備智慧感官的軟體系統</p>
+                <div style="margin-top: 50px; font-size: 0.6em; color: #60a5fa;">
+                    GitHub: github.com/your-profile | Email: dev@example.com
+                </div>
             </section>
 
         </div>
     </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.0/reveal.js"></script>
     <script>
-        Reveal.initialize({ hash: true, transition: 'fade', slideNumber: 'c/t' });
+        Reveal.initialize({
+            hash: true,
+            transition: 'fade', // 改為淡入淡出更顯高級感
+            backgroundTransition: 'fade',
+            slideNumber: 'c/t',
+            autoPlayMedia: true
+        });
     </script>
 </body>
 </html>
