@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>技術作品集 - 系統架構與開發實錄</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/night.min.css">
+    <style>
+        :root { --r-main-font-size: 24px; }
+        .slide-header { border-bottom: 2px solid #3b82f6; margin-bottom: 20px; padding-bottom: 5px; color: #3b82f6; font-weight: bold; font-size: 1.2em; text-align: left;}
+        .tech-tag { display: inline-block; background: #1e3a8a; color: #60a5fa; padding: 2px 10px; border-radius: 5px; margin: 2px; font-size: 0.7em; border: 1px solid #3b82f6; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; }
+        .highlight-box { background: rgba(59, 130, 246, 0.1); border-left: 5px solid #3b82f6; padding: 15px; }
+        .project-img { width: 90%; border-radius: 8px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); margin: 10px auto; display: block; }
+        .img-caption { font-size: 0.6em; color: #9ca3af; text-align: center; margin-top: 5px; }
+        .iframe-container { width: 100%; height: 500px; border: none; overflow: hidden; background: #0B0E14; border-radius: 10px;}
+        ul { font-size: 0.8em; line-height: 1.4; }
+        h4 { margin-bottom: 5px; color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <section data-background-gradient="linear-gradient(to bottom, #000428, #004e92)">
+                <h1>技術作品集</h1>
+                <p>Full-Stack | AI Solutions | Enterprise Systems</p>
+                <div style="font-size: 0.8em; margin-top: 20px;">[您的姓名] | Portfolio 2026</div>
+            </section>
+
+            <section>
+                <section>
+                    <div class="slide-header">專案一：AI 影音英語學習平台</div>
+                    <div class="grid-2">
+                        <div>
+                            <h4>🎯 核心挑戰</h4>
+                            <p>解決影音學習缺乏系統性整理、單字與時間軸脫節的痛點。</p>
+                            <h4>🛠️ 技術棧</h4>
+                            <span class="tech-tag">React 18</span><span class="tech-tag">Gemini 1.5 Pro</span><span class="tech-tag">Supabase</span>
+                        </div>
+                        <div class="highlight-box">
+                            <h4>🚀 功能亮點</h4>
+                            <ul>
+                                <li><strong>AI 一鍵生成：</strong> 萃取核心單字與句型。</li>
+                                <li><strong>真人發音練習：</strong> 點擊標籤秒級跳轉影片。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <img src="image_3.png" class="project-img">
+                </section>
+                <section>
+                    <div class="slide-header">技術架構：混合雲自動化管線</div>
+                    <iframe src="architecture.html" class="iframe-container" scrolling="no"></iframe>
+                    <p class="img-caption">▲ 展示從 URL 輸入、Python Worker 擷取到 Gemini 分析的完整資料流。</p>
+                </section>
+            </section>
+
+            <section>
+                <section>
+                    <div class="slide-header">專案二：ISO 17025 實驗室管理系統</div>
+                    <div class="grid-2">
+                        <div>
+                            <h4>📊 系統定位</h4>
+                            <p>符合國際 ISO 17025 合規標準的數位化管理平台，涵蓋儀器、耗材、人員培訓。</p>
+                            <span class="tech-tag">React 19</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Recharts</span>
+                        </div>
+                        <div class="highlight-box">
+                            <h4>🛡️ 合規核心模組</h4>
+                            <ul>
+                                <li><strong>儀器全生命週期：</strong> 入庫、維修至報廢完整記錄。</li>
+                                <li><strong>庫存/批號追蹤：</strong> 耗材效期即時監控。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <img src="image_2.png" class="project-img">
+                </section>
+                <section>
+                    <div class="slide-header">ISO 17025：進階功能亮點</div>
+                    <div class="grid-2">
+                        <ul>
+                            <li><strong>AI 智慧助手：</strong> 整合 Gemini 提供法規快速查詢與操作指引。</li>
+                            <li><strong>自動化校正追蹤：</strong> 系統根據週期自動推算「下次校正日」並預警。</li>
+                        </ul>
+                        <ul>
+                            <li><strong>人員培訓記錄：</strong> 科學化管理專業資格認證與培訓歷史。</li>
+                            <li><strong>借出歸還系統：</strong> 與庫存連動，確保資產狀態 100% 同步。</li>
+                        </ul>
+                    </div>
+                </section>
+            </section>
+
+            <section>
+                <section>
+                    <div class="slide-header">專案三：企業營運智能管理系統</div>
+                    <div class="grid-2">
+                        <div>
+                            <h4>🏢 業務核心</h4>
+                            <p>整合企業日常營運、差勤與資源調度，實現無紙化管理與數據可視化。</p>
+                            <span class="tech-tag">React Router v7</span><span class="tech-tag">Tailwind CSS</span><span class="tech-tag">RBAC</span>
+                        </div>
+                        <div class="highlight-box">
+                            <h4>💡 智能管理亮點</h4>
+                            <ul>
+                                <li><strong>智慧衝突檢測：</strong> 防止請假與資源預約衝突。</li>
+                                <li><strong>資源連動：</strong> 公出自動關聯公務車預約。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <img src="image_1.png" class="project-img">
+                </section>
+                <section>
+                    <div class="slide-header">企業營運：全模組管理清單</div>
+                    <div class="grid-2">
+                        <ul>
+                            <li><strong>及時狀態看板：</strong> 即時追蹤 10+ 位員工在職/公出狀態。</li>
+                            <li><strong>行政差勤：</strong> 支援多級審核的請假、差旅費與報支。</li>
+                            <li><strong>訪客登記：</strong> 數位化記錄訪客抵達、離開與預約狀態。</li>
+                        </ul>
+                        <ul>
+                            <li><strong>公務車管理：</strong> 里程紀錄追蹤與過期自動歸還機制。</li>
+                            <li><strong>資產管理：</strong> 固定資產登錄、狀態查詢與維護。</li>
+                            <li><strong>權限控制：</strong> 嚴謹的 RBAC 設計，區分管理員與一般員工。</li>
+                        </ul>
+                    </div>
+                </section>
+            </section>
+
+            <section data-background="#111">
+                <h2>THANK YOU</h2>
+                <hr>
+                <p>探索技術，解決真實世界的痛點</p>
+            </section>
+
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.js"></script>
+    <script>
+        Reveal.initialize({ hash: true, transition: 'fade', slideNumber: 'c/t' });
+    </script>
+</body>
+</html>
